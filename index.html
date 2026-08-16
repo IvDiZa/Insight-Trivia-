@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insight Trivia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amazon+Ember:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #eaeded;
+      font-family: 'Amazon Ember', Arial, sans-serif;
+      padding: 16px;
+      color: #111;
+    }
+
+    /* ----- Amazon style container ----- */
+    .system-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+
+    /* ----- Header (Amazon-like) ----- */
+    .sys-header {
+      background: #131921;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #3a4553;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-area h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+    .logo-area h1 span {
+      color: #ff9900;
+    }
+    .logo-area .tagline {
+      font-size: 0.75rem;
+      color: #ccc;
+      margin-left: 8px;
+      font-weight: 400;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      background: #232f3e;
+      padding: 4px;
+      border-radius: 6px;
+    }
+    .nav-tabs button {
+      background: transparent;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-family: 'Amazon Ember', Arial, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #ccc;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-tabs button i {
+      font-size: 0.9rem;
+    }
+    .nav-tabs button:hover {
+      background: #37475a;
+      color: #fff;
+    }
+    .nav-tabs button.active {
+      background: #ff9900;
+      color: #111;
+    }
+
+    /* ----- main content padding ----- */
+    #playView, #browseView {
+      padding: 24px 28px;
+      background: #fff;
+    }
+
+    /* ----- Start screen (Amazon card) ----- */
+    .start-screen {
+      text-align: center;
+      padding: 32px 16px 24px;
+      background: #f7f7f7;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+    .start-screen .cab {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #111;
+      background: #fff;
+      padding: 24px 20px;
+      border-radius: 8px;
+      max-width: 460px;
+      margin: 0 auto 20px;
+      border: 1px solid #ddd;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+    .start-screen .cab span {
+      color: #ff9900;
+    }
+    .start-screen p {
+      font-size: 0.95rem;
+      color: #555;
+      max-width: 500px;
+      margin: 0 auto 24px;
+      line-height: 1.6;
+    }
+    .pixel-btn {
+      background: #ff9900;
+      border: 1px solid #e68a00;
+      padding: 10px 32px;
+      font-family: 'Amazon Ember', Arial, sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #111;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pixel-btn:hover {
+      background: #e68a00;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+    }
+    .pixel-btn:active {
+      transform: scale(0.97);
+    }
+
+    .badge-preview {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .badge-chip {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #111;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge-chip .sw {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* ----- HUD (Amazon order summary style) ----- */
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      background: #f7f7f7;
+      padding: 12px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border: 1px solid #e7e7e7;
+      align-items: center;
+    }
+    .hud-stat {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: #111;
+    }
+    .hud-stat b {
+      font-size: 1rem;
+      color: #111;
+    }
+    .hud-stat .icon {
+      color: #666;
+    }
+    .hud .lives i {
+      color: #cc0c39;
+      font-size: 1.1rem;
+      margin-right: 2px;
+    }
+    .hud .lives i.spent {
+      color: #ccc;
+    }
+    .hud-stat.streak b {
+      color: #ff9900;
+    }
+
+    .progress-wrap {
+      margin-bottom: 20px;
+    }
+    .progress-bar {
+      height: 8px;
+      background: #e7e7e7;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #ff9900;
+      transition: width 0.3s ease;
+    }
+    .progress-label {
+      font-size: 0.75rem;
+      color: #666;
+      margin-top: 4px;
+      text-align: right;
+    }
+
+    /* ----- Question card (Amazon product card) ----- */
+    .q-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 24px 28px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .q-card .q-topic {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f0f2f2;
+      padding: 4px 14px;
+      border-radius: 16px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0066c0;
+      margin-bottom: 12px;
+    }
+    .q-card h2 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.5;
+      margin-bottom: 18px;
+      color: #111;
+    }
+
+    .answers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 600px) {
+      .answers { grid-template-columns: 1fr; }
+    }
+    .ans-btn {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-family: 'Amazon Ember', Arial, sans-serif;
+      font-size: 0.9rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.1s;
+      color: #111;
+    }
+    .ans-btn .letter {
+      background: #f0f2f2;
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+      color: #111;
+    }
+    .ans-btn:hover:not(:disabled) {
+      background: #f7f7f7;
+      border-color: #999;
+    }
+    .ans-btn:disabled {
+      opacity: 0.7;
+      cursor: default;
+    }
+    .ans-btn.correct {
+      background: #e6f7e6;
+      border-color: #067d62;
+    }
+    .ans-btn.correct .letter {
+      background: #067d62;
+      color: #fff;
+    }
+    .ans-btn.wrong {
+      background: #fdeded;
+      border-color: #cc0c39;
+    }
+    .ans-btn.wrong .letter {
+      background: #cc0c39;
+      color: #fff;
+    }
+    .ans-btn.dim {
+      opacity: 0.4;
+    }
+
+    .q-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      min-height: 40px;
+    }
+    .feedback {
+      font-size: 0.85rem;
+    }
+    .feedback.good { color: #067d62; }
+    .feedback.bad { color: #cc0c39; }
+    .feedback i { margin-right: 6px; }
+
+    /* ----- End screen (Amazon order complete) ----- */
+    .end-screen {
+      text-align: center;
+      padding: 20px 0;
+    }
+    .end-screen .rank {
+      background: #f7f7f7;
+      display: inline-block;
+      padding: 8px 28px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: 1px solid #ddd;
+      margin-bottom: 8px;
+    }
+    .end-screen .score-big {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #ff9900;
+      margin: 8px 0 4px;
+    }
+    .end-screen .score-sub {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 24px;
+    }
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      max-width: 560px;
+      margin: 0 auto 28px;
+    }
+    .badge-cell {
+      background: #fafafa;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px 8px;
+      transition: 0.15s;
+    }
+    .badge-cell.unlocked {
+      border-color: #067d62;
+      background: #f0faf7;
+    }
+    .badge-cell i {
+      font-size: 1.8rem;
+      color: #bbb;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .badge-cell.unlocked i {
+      color: #067d62;
+    }
+    .badge-cell .bname {
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #555;
+    }
+    .badge-cell.unlocked .bname {
+      color: #111;
+    }
+    .badge-cell .bstat {
+      font-size: 0.7rem;
+      color: #999;
+      margin-top: 4px;
+    }
+    .badge-cell.unlocked .bstat {
+      color: #067d62;
+    }
+
+    /* ----- Browse view (Amazon product grid) ----- */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      padding: 16px 0 20px;
+      border-bottom: 1px solid #e7e7e7;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-btn {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-family: 'Amazon Ember', Arial, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #111;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.1s;
+    }
+    .filter-btn .fdot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .filter-btn:hover {
+      background: #f7f7f7;
+      border-color: #999;
+    }
+    .filter-btn.active {
+      background: #131921;
+      border-color: #131921;
+      color: #fff;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 4px 12px;
+      flex: 1 1 200px;
+      max-width: 280px;
+      transition: 0.1s;
+    }
+    .search-box:focus-within {
+      border-color: #ff9900;
+      box-shadow: 0 0 0 3px rgba(255,153,0,0.2);
+    }
+    .search-box i {
+      color: #888;
+      font-size: 0.8rem;
+      margin-right: 6px;
+    }
+    .search-box input {
+      border: none;
+      background: transparent;
+      padding: 8px 0;
+      font-size: 0.85rem;
+      outline: none;
+      width: 100%;
+      font-family: 'Amazon Ember', Arial, sans-serif;
+    }
+    .search-box input::placeholder {
+      color: #999;
+    }
+
+    .system-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minname(280px, 1fr));
+      gap: 20px;
+    }
+    .data-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 18px 20px;
+      border-left: 4px solid var(--card-accent, #ff9900);
+      transition: 0.15s;
+      display: flex;
+      flex-direction: column;
+    }
+    .data-card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      border-color: #bbb;
+    }
+    .data-card .topic-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f0f2f2;
+      padding: 2px 14px;
+      border-radius: 14px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--card-accent, #0066c0);
+      align-self: flex-start;
+      margin-bottom: 10px;
+    }
+    .data-card h3 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #111;
+      margin-bottom: 2px;
+    }
+    .data-card .sub-line {
+      font-size: 0.7rem;
+      color: #666;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed #e7e7e7;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .data-card .preview {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: #333;
+      flex: 1;
+    }
+    .data-card .insight-tag {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .data-card .insight-tag span {
+      background: #f0f2f2;
+      padding: 2px 12px;
+      border-radius: 12px;
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: #333;
+      border: 1px solid #e7e7e7;
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      color: #888;
+      display: none;
+    }
+    .no-results.show {
+      display: block;
+    }
+
+    /* utility */
+    .live-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #067d62;
+      margin-right: 4px;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.6; }
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      color: #ccc;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff9900;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+<div class="system-container">
+  <!-- Amazon-style header -->
+  <div class="sys-header">
+    <div class="logo-area">
+      <h1>INSIGHT <span>HUNTER</span></h1>
+      <span class="tagline">· tech trivia</span>
+    </div>
+    <div class="nav-tabs">
+      <button class="active" id="tabPlay"><i class="fas fa-gamepad"></i> Play</button>
+      <button id="tabBrowse"><i class="fas fa-layer-group"></i> Browse</button>
+    </div>
+  </div>
+
+  <!-- PLAY VIEW -->
+  <div id="playView">
+    <!-- start screen -->
+    <div id="startScreen" class="start-screen">
+      <div class="cab">INSIGHT<br><span>HUNTER</span></div>
+      <p><i class="fas fa-bolt" style="color:#ff9900;margin-right:6px;"></i>16 questions, 4 topics, 3 lives. Clear a topic's questions and you unlock its badge. Miss three total and it's game over.</p>
+      <button class="pixel-btn" id="startBtn"><i class="fas fa-play"></i> START GAME</button>
+      <div class="badge-preview" id="badgePreview"></div>
+    </div>
+
+    <!-- game screen -->
+    <div id="gameScreen" style="display:none">
+      <div class="hud">
+        <div class="hud-stat lives" id="livesDisplay"><i class="fas fa-heart"></i><i class="fas fa-heart"></i><i class="fas fa-heart"></i></div>
+        <div class="hud-stat"><span class="icon"><i class="fas fa-star"></i></span> Score <b id="scoreDisplay">0</b></div>
+        <div class="hud-stat streak"><span class="icon"><i class="fas fa-fire"></i></span> Streak <b id="streakDisplay">0</b></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+        <div class="progress-label" id="progressLabel">question 1 / 16</div>
+      </div>
+      <div class="q-card" id="qCard">
+        <span class="q-topic" id="qTopic"><i class="fas fa-tag"></i> TOPIC</span>
+        <h2 id="qText">Question text</h2>
+        <div class="answers" id="qAnswers"></div>
+        <div class="q-footer">
+          <span class="feedback" id="qFeedback"></span>
+          <button class="pixel-btn" id="nextBtn" style="display:none; font-size:0.8rem; padding:6px 18px;">NEXT <i class="fas fa-arrow-right" style="margin-left:6px;"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- end screen -->
+    <div id="endScreen" class="end-screen" style="display:none">
+      <div class="rank" id="rankText">FIELD ANALYST</div>
+      <div class="score-big" id="finalScore">0</div>
+      <div class="score-sub" id="finalSub">0 / 16 correct</div>
+      <div class="badge-grid" id="badgeGrid"></div>
+      <button class="pixel-btn" id="retryBtn"><i class="fas fa-redo"></i> PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <!-- BROWSE VIEW -->
+  <div id="browseView" style="display:none">
+    <div class="control-bar">
+      <div class="filter-group" id="filterGroup">
+        <button class="filter-btn active" data-filter="all"><span class="fdot" style="background:#333"></span>all</button>
+        <button class="filter-btn" data-filter="data"><span class="fdot" style="background:#2d7f9b"></span>data science</button>
+        <button class="filter-btn" data-filter="dev"><span class="fdot" style="background:#3b9e8a"></span>software dev</button>
+        <button class="filter-btn" data-filter="game"><span class="fdot" style="background:#2d9b7a"></span>game design</button>
+        <button class="filter-btn" data-filter="cloud"><span class="fdot" style="background:#3a8fb0"></span>cloud (AWS)</button>
+      </div>
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="search topics…" />
+      </div>
+    </div>
+    <div class="system-grid" id="systemGrid">
+      <div class="data-card" style="--card-accent:var(--c-data, #2d7f9b)" data-tags="data" data-search="data science pandas machine learning etl overfitting supervised">
+        <span class="topic-badge"><i class="fas fa-chart-line"></i> data science</span>
+        <h3>Working with data &amp; models</h3>
+        <div class="sub-line"><span>pipelines, analysis, ML basics</span><span>overview</span></div>
+        <div class="preview">Data science covers turning raw data into insight: cleaning and reshaping it (ETL), exploring it with tools like pandas, and training models that can generalise to new data without overfitting.</div>
+        <div class="insight-tag"><span>ETL</span><span>pandas</span><span>supervised learning</span></div>
+      </div>
+      <div class="data-card" style="--card-accent:var(--c-dev, #3b9e8a)" data-tags="dev" data-search="software development version control ci cd api dry code">
+        <span class="topic-badge"><i class="fas fa-code"></i> software dev</span>
+        <h3>Building &amp; shipping software</h3>
+        <div class="sub-line"><span>practices &amp; principles</span><span>overview</span></div>
+        <div class="preview">Modern software development relies on version control to track changes, CI/CD to automate testing and deployment, APIs to connect systems, and principles like DRY to keep code maintainable.</div>
+        <div class="insight-tag"><span>version control</span><span>CI/CD</span><span>APIs</span></div>
+      </div>
+      <div class="data-card" style="--card-accent:var(--c-game, #2d9b7a)" data-tags="game" data-search="game design game loop fps level design pixel art">
+        <span class="topic-badge"><i class="fas fa-gamepad"></i> game design</span>
+        <h3>Designing playable systems</h3>
+        <div class="sub-line"><span>loops, levels, feel</span><span>overview</span></div>
+        <div class="preview">Game design centres on the game loop that updates and renders the world every frame, level design documents that plan how a stage should play, and deliberate art-style choices like pairing pixel art with modern characters.</div>
+        <div class="insight-tag"><span>game loop</span><span>level design</span><span>FPS</span></div>
+      </div>
+      <div class="data-card" style="--card-accent:var(--c-cloud, #3a8fb0)" data-tags="cloud" data-search="aws cloud computing ec2 s3 auto scaling ecs eks">
+        <span class="topic-badge"><i class="fas fa-cloud"></i> cloud (AWS)</span>
+        <h3>Cloud computing with AWS</h3>
+        <div class="sub-line"><span>compute, storage, scaling</span><span>overview</span></div>
+        <div class="preview">AWS offers on-demand compute (EC2), scalable object storage (S3), and auto-scaling to match resources to demand, plus container services like ECS and EKS for running applications reliably at scale.</div>
+        <div class="insight-tag"><span>EC2</span><span>S3</span><span>auto-scaling</span></div>
+      </div>
+      <div class="no-results" id="noResults"><i class="fas fa-search" style="margin-right:6px;"></i>no signal — nothing matches that search</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const TOPICS = {
+    data:  { label:"Data science",   icon:"fa-chart-line", accent:"var(--c-data, #2d7f9b)" },
+    dev:   { label:"Software dev",   icon:"fa-code",        accent:"var(--c-dev, #3b9e8a)"  },
+    game:  { label:"Game design",    icon:"fa-gamepad",     accent:"var(--c-game, #2d9b7a)" },
+    cloud: { label:"Cloud (AWS)",    icon:"fa-cloud",       accent:"var(--c-cloud, #3a8fb0)"}
+  };
+
+  const QUESTIONS = [
+    { topic:"data", q:"What does ETL stand for in a data pipeline?", options:["Extract, Transform, Load","Evaluate, Test, Launch","Encode, Train, Learn","Export, Track, List"], correct:0 },
+    { topic:"data", q:"Which Python library is most commonly used for tabular data analysis?", options:["pandas","flask","requests","matplotlib only"], correct:0 },
+    { topic:"data", q:"What is \"overfitting\" in machine learning?", options:["A model that trains too fast","A model that learns noise and performs poorly on new data","A dataset that is too small","A model with too few features"], correct:1 },
+    { topic:"data", q:"Which type of learning trains a model on labeled examples?", options:["Unsupervised learning","Reinforcement learning","Supervised learning","Clustering only"], correct:2 },
+    { topic:"dev", q:"What does CI/CD stand for?", options:["Code Index / Code Deploy","Continuous Integration / Continuous Deployment","Central Interface / Central Database","Compile Instantly / Compile Directly"], correct:1 },
+    { topic:"dev", q:"What is version control primarily used for?", options:["Speeding up compilation","Tracking and managing changes to code over time","Designing user interfaces","Hosting a website"], correct:1 },
+    { topic:"dev", q:"What does the acronym API stand for?", options:["Automated Program Install","Application Programming Interface","Applied Process Integration","App Performance Index"], correct:1 },
+    { topic:"dev", q:"The \"DRY\" principle in coding stands for what?", options:["Don't Repeat Yourself","Deploy Rapidly Yearly","Debug Regularly, Yes","Data Retrieval Yield"], correct:0 },
+    { topic:"game", q:"What is a \"game loop\"?", options:["A level that repeats forever","The core cycle that updates and renders a game continuously","A type of multiplayer mode","A bug where the game restarts"], correct:1 },
+    { topic:"game", q:"In games, what does FPS commonly measure?", options:["File Processing Speed","Frames Per Second","Final Player Score","Fixed Path System"], correct:1 },
+    { topic:"game", q:"What is the purpose of a level design document?", options:["To list game bugs","To plan and communicate how a level should look, play, and progress","To track player payments","To store save files"], correct:1 },
+    { topic:"game", q:"Pairing pixel art backgrounds with modern 2D characters is an example of what kind of decision?", options:["A networking decision","A monetisation decision","A visual art-style decision","A server architecture decision"], correct:2 },
+    { topic:"cloud", q:"What does EC2 stand for in AWS?", options:["Elastic Compute Cloud","External Cache Cluster","Encrypted Cloud Container","Extended Content Cache"], correct:0 },
+    { topic:"cloud", q:"Which AWS service is used for scalable object storage?", options:["Lambda","S3","IAM","Route 53"], correct:1 },
+    { topic:"cloud", q:"What does auto-scaling let a cloud application do?", options:["Automatically adjust compute resources based on demand","Automatically write code","Automatically design a UI","Automatically encrypt all data"], correct:0 },
+    { topic:"cloud", q:"Which AWS services are commonly used for container orchestration?", options:["S3 / Glacier","RDS / DynamoDB","ECS / EKS","SNS / SQS"], correct:2 }
+  ];
+
+  let order = [], idx = 0, score = 0, streak = 0, lives = 3, answered = false;
+  let correctByTopic = {}, totalByTopic = {};
+  Object.keys(TOPICS).forEach(t => totalByTopic[t] = QUESTIONS.filter(q => q.topic === t).length);
+
+  const startScreen = document.getElementById('startScreen');
+  const gameScreen = document.getElementById('gameScreen');
+  const endScreen = document.getElementById('endScreen');
+  const startBtn = document.getElementById('startBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const retryBtn = document.getElementById('retryBtn');
+  const badgePreview = document.getElementById('badgePreview');
+
+  function shuffle(arr){ const a = arr.slice(); for (let i = a.length-1; i>0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+  function renderBadgePreview(){
+    badgePreview.innerHTML = Object.keys(TOPICS).map(t => {
+      const info = TOPICS[t];
+      return `<span class="badge-chip"><span class="sw" style="background:${info.accent}"></span>${info.label}</span>`;
+    }).join('');
+  }
+  renderBadgePreview();
+
+  function startGame(){
+    order = shuffle(QUESTIONS);
+    idx = 0; score = 0; streak = 0; lives = 3; answered = false;
+    correctByTopic = {}; Object.keys(TOPICS).forEach(t => correctByTopic[t] = 0);
+    startScreen.style.display = 'none';
+    endScreen.style.display = 'none';
+    gameScreen.style.display = 'block';
+    renderHUD();
+    renderQuestion();
+  }
+
+  function renderHUD(){
+    const livesEl = document.getElementById('livesDisplay');
+    let hearts = '';
+    for (let i=0; i<3; i++) hearts += `<i class="fas fa-heart${i < lives ? '' : ' spent'}"></i>`;
+    livesEl.innerHTML = hearts;
+    document.getElementById('scoreDisplay').textContent = score;
+    document.getElementById('streakDisplay').textContent = streak;
+  }
+
+  function renderQuestion(){
+    answered = false;
+    const item = order[idx];
+    const info = TOPICS[item.topic];
+    const qCard = document.getElementById('qCard');
+    qCard.style.setProperty('--q-accent', info.accent);
+    document.getElementById('qTopic').innerHTML = `<i class="fas ${info.icon}"></i> ${info.label}`;
+    document.getElementById('qText').textContent = item.q;
+    document.getElementById('qFeedback').textContent = '';
+    document.getElementById('qFeedback').className = 'feedback';
+    nextBtn.style.display = 'none';
+
+    const letters = ['A','B','C','D'];
+    const answersEl = document.getElementById('qAnswers');
+    answersEl.innerHTML = item.options.map((opt,i) =>
+      `<button class="ans-btn" data-i="${i}"><span class="letter">${letters[i]}</span>${opt}</button>`
+    ).join('');
+    answersEl.querySelectorAll('.ans-btn').forEach(btn => {
+      btn.addEventListener('click', () => selectAnswer(parseInt(btn.dataset.i)));
+    });
+    document.getElementById('progressFill').style.width = `${(idx/order.length)*100}%`;
+    document.getElementById('progressLabel').textContent = `question ${idx+1} / ${order.length}`;
+  }
+
+  function selectAnswer(choice){
+    if (answered) return;
+    answered = true;
+    const item = order[idx];
+    const buttons = document.querySelectorAll('.ans-btn');
+    const feedback = document.getElementById('qFeedback');
+    buttons.forEach((btn,i) => {
+      btn.disabled = true;
+      if (i === item.correct) btn.classList.add('correct');
+      else if (i === choice) btn.classList.add('wrong');
+      else btn.classList.add('dim');
+    });
+    if (choice === item.correct){
+      const pts = 10 + streak * 2;
+      score += pts; streak += 1;
+      correctByTopic[item.topic] += 1;
+      feedback.innerHTML = `<i class="fas fa-check-circle"></i> +${pts} · streak: ${streak}`;
+      feedback.className = 'feedback good';
+    } else {
+      streak = 0; lives -= 1;
+      feedback.innerHTML = `<i class="fas fa-times-circle"></i> missed · ${lives} lives left`;
+      feedback.className = 'feedback bad';
+      if (lives <= 0) feedback.innerHTML = `<i class="fas fa-skull"></i> game over — out of lives`;
+    }
+    renderHUD();
+    const isLast = idx === order.length - 1;
+    nextBtn.style.display = 'inline-block';
+    nextBtn.innerHTML = (lives <= 0 || isLast) ? `RESULTS <i class="fas fa-arrow-right"></i>` : `NEXT <i class="fas fa-arrow-right"></i>`;
+  }
+
+  function advance(){
+    if (lives <= 0 || idx === order.length - 1) { endGame(); return; }
+    idx += 1;
+    renderQuestion();
+  }
+
+  function endGame(){
+    gameScreen.style.display = 'none';
+    endScreen.style.display = 'block';
+    const totalCorrect = Object.values(correctByTopic).reduce((a,b) => a+b, 0);
+    document.getElementById('finalScore').textContent = score;
+    document.getElementById('finalSub').textContent = `${totalCorrect} / ${order.length} correct`;
+    let rank = 'FIELD ANALYST';
+    const pct = totalCorrect / order.length;
+    if (lives <= 0) rank = '💀 SIGNAL LOST';
+    else if (pct === 1) rank = '🏆 CHIEF INSIGHT OFFICER';
+    else if (pct >= 0.75) rank = '⭐ SENIOR ANALYST';
+    else if (pct >= 0.5) rank = '📊 JUNIOR ANALYST';
+    else rank = '📝 INTERN';
+    document.getElementById('rankText').textContent = rank;
+    const grid = document.getElementById('badgeGrid');
+    grid.innerHTML = Object.keys(TOPICS).map(t => {
+      const info = TOPICS[t];
+      const got = correctByTopic[t];
+      const total = totalByTopic[t];
+      const unlocked = got === total && total > 0;
+      return `<div class="badge-cell ${unlocked?'unlocked':''}" style="--b-accent:${info.accent}">
+        <i class="fas ${info.icon}"></i>
+        <div class="bname">${info.label}</div>
+        <div class="bstat">${got}/${total}${unlocked?' ✓':''}</div>
+      </div>`;
+    }).join('');
+  }
+
+  startBtn.addEventListener('click', startGame);
+  retryBtn.addEventListener('click', startGame);
+  nextBtn.addEventListener('click', advance);
+
+  const tabPlay = document.getElementById('tabPlay');
+  const tabBrowse = document.getElementById('tabBrowse');
+  const playView = document.getElementById('playView');
+  const browseView = document.getElementById('browseView');
+
+  tabPlay.addEventListener('click', () => {
+    tabPlay.classList.add('active'); tabBrowse.classList.remove('active');
+    playView.style.display = 'block'; browseView.style.display = 'none';
+  });
+  tabBrowse.addEventListener('click', () => {
+    tabBrowse.classList.add('active'); tabPlay.classList.remove('active');
+    browseView.style.display = 'block'; playView.style.display = 'none';
+  });
+
+  // filter & search
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.data-card');
+  const searchInput = document.getElementById('searchInput');
+  const noResults = document.getElementById('noResults');
+
+  function filterCards(){
+    const activeFilter = document.querySelector('.filter-btn.active')?.dataset?.filter || 'all';
+    const term = searchInput.value.toLowerCase().trim();
+    let visible = 0;
+    cards.forEach(card => {
+      const tags = card.dataset.tags.split(' ');
+      const data = card.dataset.search || '';
+      const show = (activeFilter === 'all' || tags.includes(activeFilter)) && (term === '' || data.includes(term));
+      card.style.display = show ? 'flex' : 'none';
+      if (show) visible++;
+    });
+    noResults.classList.toggle('show', visible === 0);
+  }
+  filterBtns.forEach(btn => btn.addEventListener('click', function(){
+    filterBtns.forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    filterCards();
+  }));
+  searchInput.addEventListener('input', filterCards);
+})();
+</script>
+</body>
+</html>
